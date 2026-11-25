@@ -1,0 +1,67 @@
+// Projects grid and copy-email button.
+// The featured repos and hidden list come from content.py, written into the page by build.py.
+(function () {
+  var config = JSON.parse(document.getElementById("site-data").textContent);
+  var featured = config.featured;
+  var hidden = config.hidden.map(function (n) { return n.toLowerCase(); });
+  var grid = document.getElementById("repos");
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function card(r) {
+    var tags = (r.tags || []).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("");
+    var inner = '<div class="top"><span>' + esc(r.kind || "Repository") + '</span>' +
+      (r.language ? '<span class="lang">' + esc(r.language) + '</span>' : '') + '</div>' +
+      '<h3>' + esc(r.name) + '</h3>' +
+      '<p>' + esc(r.description || "No description yet.") + '</p>' +
+      (tags ? '<div class="tags">' + tags + '</div>' : '');
+    // Projects without a link (like ones not public yet) render as plain cards.
+    return r.url
+      ? '<a class="repo" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + inner + '</a>'
+      : '<div class="repo static">' + inner + '</div>';
+  }
+  var next = '<div class="repo next"><div class="top"><span>Up next</span></div><h3>More labs coming</h3>' +
+    '<p>New coursework and home-lab projects from the Technical Support Engineering program will show up here.</p></div>';
+  function render(list) { grid.innerHTML = list.map(card).join("") + next; }
+  render(featured);
+
+  // On the live site, pull any new public repos from GitHub automatically.
+  if (/github\.io$/.test(location.hostname)) {
+    fetch("https://api.github.com/users/" + config.github + "/repos?sort=pushed&per_page=30")
+      .then(function (res) { return res.ok ? res.json() : []; })
+      .then(function (repos) {
+        var known = featured.map(function (f) { return f.name.toLowerCase(); });
+        var extra = repos.filter(function (r) {
+          var n = r.name.toLowerCase();
+          return !r.fork && !r.archived && known.indexOf(n) < 0 && hidden.indexOf(n) < 0;
+        }).map(function (r) {
+          return { name: r.name, url: r.html_url, language: r.language, description: r.description, kind: "Repository" };
+        });
+        render(featured.concat(extra));
+      })
+      .catch(function () {});
+  }
+
+  var btn = document.getElementById("copy-email");
+  var email = document.getElementById("email");
+  if (btn && email) {
+    btn.addEventListener("click", function () {
+      function selectIt() {
+        var range = document.createRange();
+        range.selectNodeContents(email);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        btn.textContent = "Selected";
+      }
+      try {
+        navigator.clipboard.writeText(email.textContent).then(function () { btn.textContent = "Copied"; }, selectIt);
+      } catch (e) { selectIt(); }
+      setTimeout(function () { btn.textContent = "Copy"; }, 2000);
+    });
+  }
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
