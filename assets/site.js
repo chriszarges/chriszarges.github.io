@@ -1,4 +1,4 @@
-// Projects grid and copy-email button.
+// Projects list, rack-unit snapping, and the copy-email button.
 // The featured repos and hidden list come from content.py, written into the page by build.py.
 (function () {
   var config = JSON.parse(document.getElementById("site-data").textContent);
@@ -19,13 +19,34 @@
       '<p>' + esc(r.description || "No description yet.") + '</p>' +
       (tags ? '<div class="tags">' + tags + '</div>' : '');
     // Projects without a link (like ones not public yet) render as plain cards.
+    // Pages on this site (relative links) open in the same tab; external links open a new one.
+    var newTab = /^https?:/.test(r.url || "") ? ' target="_blank" rel="noopener"' : '';
     return r.url
-      ? '<a class="repo" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + inner + '</a>'
+      ? '<a class="repo" href="' + esc(r.url) + '"' + newTab + '>' + inner + '</a>'
       : '<div class="repo static">' + inner + '</div>';
   }
   var next = '<div class="repo next"><div class="top"><span>Up next</span></div><h3>More labs coming</h3>' +
     '<p>New coursework and home-lab projects from the Technical Support Engineering program will show up here.</p></div>';
-  function render(list) { grid.innerHTML = list.map(card).join("") + next; }
+  function render(list) { grid.innerHTML = list.map(card).join("") + next; snap(); }
+
+  // Rack units: every section is stretched to a whole number of units (1U = 1.75rem), so its
+  // bottom rule lands on a rail tick, and its label shows how many units it takes.
+  function snap() {
+    var u = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.75;
+    var slots = Array.prototype.slice.call(document.querySelectorAll(".nav, .unit"));
+    slots.forEach(function (el) { el.style.minHeight = ""; });
+    var heights = slots.map(function (el) { return el.getBoundingClientRect().height; });
+    slots.forEach(function (el, i) {
+      var units = Math.ceil(heights[i] / u - 0.01);
+      el.style.minHeight = units * u + "px";
+      var count = el.querySelector(".plate .u");
+      if (count) count.textContent = units + "U";
+    });
+  }
+  var snapTimer;
+  window.addEventListener("resize", function () { clearTimeout(snapTimer); snapTimer = setTimeout(snap, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(snap);
+  Array.prototype.forEach.call(document.images, function (img) { if (!img.complete) img.addEventListener("load", snap); });
   render(featured);
 
   // On the live site, pull any new public repos from GitHub automatically.

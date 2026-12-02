@@ -11,6 +11,7 @@ The site is generated with plain Python (standard library only, nothing to insta
 | `assets/style.css` | Colors, fonts and layout |
 | `assets/site.js` | Projects grid (pulls new public repos from GitHub on the live site) and the copy-email button |
 | `docs/` | The built site that GitHub Pages serves |
+| `docs/ad-domain-join/` | Hand-written case study page and screenshots. `build.py` doesn't touch it, so edit it directly |
 
 ## Update the site (Mac)
 

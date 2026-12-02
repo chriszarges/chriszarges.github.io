@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joining a Client to an AD Domain on AWS | Chris Zarges</title>
+<meta name="description" content="Home lab case study: joining a Windows client to a Server 2022 Active Directory domain on AWS EC2, and troubleshooting DNS, Group Policy, permissions and sizing.">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:0 auto;padding:2rem 1.25rem;line-height:1.6;color:#1a1a1a}
+h1{line-height:1.2;margin-bottom:.25rem}
+.meta{color:#666;margin-top:0}
+h2{margin-top:2.5rem;border-bottom:1px solid #ddd;padding-bottom:.3rem}
+h3{margin-bottom:.3rem}
+code{background:#f2f2f2;padding:.1rem .3rem;border-radius:4px;font-size:.92em}
+figure{margin:1.5rem 0}
+img{max-width:100%;border:1px solid #ddd;border-radius:6px}
+figcaption{color:#666;font-size:.9em;margin-top:.4rem}
+.tags span{display:inline-block;background:#eef3ff;color:#2347a8;border-radius:999px;padding:.15rem .6rem;margin:0 .3rem .3rem 0;font-size:.85em}
+a{color:#2347a8}
+</style>
+</head>
+<body>
+<p><a href="/">&larr; Back to home</a></p>
+<h1>Joining a Client to an AD Domain on AWS</h1>
+<p class="meta">Home lab, IT 125 at Ensign College &middot; November 2026</p>
+<p class="tags"><span>Active Directory</span><span>Windows Server 2022</span><span>DNS</span><span>Group Policy</span><span>AWS EC2</span><span>Troubleshooting</span></p>
+
+<h2>Overview</h2>
+<p>I built a Windows Server 2022 domain controller for the domain <code>IT125.local</code> on AWS EC2, then joined a Windows client to it, applied a domain wallpaper through Group Policy, and signed in as a standard domain user. Joining the client took more than the basic steps. Below are the problems I ran into, how I found each cause, and how I fixed it.</p>
+
+<figure><img src="domain-wallpaper.png" alt="Fleet Manager showing both VMs with the domain wallpaper"><figcaption>Both VMs in Fleet Manager showing the domain wallpaper after the join. Account and instance details are blurred.</figcaption></figure>
+
+<h2>Troubleshooting log</h2>
+
+<h3>1. Preparing the client to find the domain</h3>
+<p><strong>Problem:</strong> Before joining, the client used AWS's default DNS, which has no records for IT125.local.</p>
+<p><strong>Cause:</strong> Domain clients locate a domain controller through DNS SRV records (<code>_ldap._tcp.dc._msdcs.IT125.local</code>) that only the DC's DNS server holds.</p>
+<p><strong>Fix:</strong> I pointed the client's preferred DNS server at the DC's private IP and left the IP address on DHCP so the EC2 connection stayed intact. Before joining, I verified with <code>ipconfig /all</code>, <code>nslookup IT125.local</code> and <code>nltest /dsgetdc:IT125.local</code>. I also used a security group rule that allows all traffic only between members of the same group, which keeps the VMs closed to the internet instead of opening all traffic to 0.0.0.0/0.</p>
+
+<h3>2. Domain wallpaper did not appear after the join</h3>
+<p><strong>Problem:</strong> After the restart, the client still showed the default Windows wallpaper.</p>
+<p><strong>Cause:</strong> <code>whoami</code> showed I was signed in with the local administrator account, and domain Group Policy only applies to domain accounts.</p>
+<p><strong>Fix:</strong> I signed in with a domain admin account and the domain wallpaper applied.</p>
+
+<h3>3. Fleet Manager could not connect (TargetNotConnected)</h3>
+<p><strong>Problem:</strong> Fleet Manager returned TargetNotConnected for the client, and then the server would not connect either.</p>
+<p><strong>Cause:</strong> The server had stopped. Because the client now uses the DC as its only DNS server, it could not resolve the AWS Systems Manager endpoint, so its SSM Agent could not check in.</p>
+<p><strong>Fix:</strong> I started the server first, waited for 2/2 status checks, then rebooted the client. Lesson: when the only DC goes down, domain clients lose name resolution. That's why production networks run at least two DCs.</p>
+
+<h3>4. Sessions were too slow to use</h3>
+<p><strong>Problem:</strong> Both VMs lagged badly, to the point that typing did not keep up.</p>
+<p><strong>Cause:</strong> CloudWatch showed CPU under about 25%, CPU credits never reaching zero, and low network traffic, and my own connection tested at 230 Mbps. That ruled out CPU, credits and my connection, and pointed to memory: a t3.micro has 1 GB of RAM, very little for a DC running AD DS and DNS.</p>
+<p><strong>Fix:</strong> I stopped the server, changed it from t3.micro to t3.small (2 GB RAM), and started it again. The private IP stayed the same, so the client's DNS setting remained valid.</p>
+
+<h3>5. Server showed a black wallpaper</h3>
+<p><strong>Problem:</strong> After the resize and reboot, the server showed a black desktop where the domain wallpaper should be.</p>
+<p><strong>Cause:</strong> The Desktop Wallpaper policy displays nothing if the file is unavailable at sign-in. The GPO used a correct UNC path, but <code>dir</code> against that share returned Access is denied.</p>
+<p><strong>Fix:</strong> I granted Authenticated Users Read access on both permission layers of the Wallpaper folder: share permissions and NTFS permissions. After signing out and back in, the wallpaper loaded.</p>
+
+<h3>6. New domain user could not be found</h3>
+<p><strong>Problem:</strong> When adding my user to the client's Remote Desktop Users group, the object picker returned Name not found.</p>
+<p><strong>Cause:</strong> Active Directory Users and Computers showed the account was never created; the Finish click didn't register while the server was lagging. The picker also has to search IT125.local rather than the local computer.</p>
+<p><strong>Fix:</strong> I recreated the user, set the picker location to IT125.local, and added the user to Remote Desktop Users.</p>
+
+<h3>7. UAC prompt as a standard user</h3>
+<p><strong>Problem:</strong> Opening System Properties as my standard domain user triggered a User Account Control prompt.</p>
+<p><strong>Cause:</strong> System Properties requires administrator rights, and a standard user can't approve it alone.</p>
+<p><strong>Fix:</strong> I entered domain admin credentials in the UAC prompt. That elevated only that window while I stayed signed in as the standard user, the same way a help desk technician works on a user's machine.</p>
+
+<figure><img src="domain-membership.png" alt="System Properties showing the client is a member of IT125.local"><figcaption>System Properties confirming the client is a member of IT125.local.</figcaption></figure>
+
+<figure><img src="local-vs-domain.png" alt="Client signed in locally with the default wallpaper next to the server with the domain wallpaper"><figcaption>A local sign-in on the client (default wallpaper) next to a domain sign-in on the server (domain wallpaper).</figcaption></figure>
+
+<h2>Key takeaways</h2>
+<ul>
+<li>DNS is the foundation of Active Directory: a client must use the DC for DNS to find and join the domain.</li>
+<li>Group Policy applies only to domain accounts.</li>
+<li>Users need both share and NTFS permissions to reach a network file.</li>
+<li>Domain clients depend on the DC, so its availability and sizing matter.</li>
+<li>Checking evidence first (<code>whoami</code>, <code>nslookup</code>, <code>nltest</code>, CloudWatch and the policy help text) pointed me to the real cause each time instead of guessing.</li>
+</ul>
+<p><a href="/">&larr; Back to home</a></p>
+</body>
+</html>

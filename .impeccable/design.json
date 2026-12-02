@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T14:47:16.370154+00:00",
+  "title": "Design System: Christopher Zarges",
+  "extensions": {
+    "colorMeta": {
+      "drafting-paper": {
+        "role": "neutral",
+        "displayName": "Drafting Paper",
+        "canonical": "#f6f7f5",
+        "oklch": "oklch(97.5% 0.003 128.5)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242423",
+          "#3f403f",
+          "#5d5e5c",
+          "#7d7d7c",
+          "#9e9f9d",
+          "#c4c4c3",
+          "#eeeeee"
+        ]
+      },
+      "line-ink": {
+        "role": "neutral",
+        "displayName": "Line Ink",
+        "canonical": "#16191d",
+        "oklch": "oklch(21.2% 0.009 255.6)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232426",
+          "#3e4043",
+          "#5b5e62",
+          "#7a7e82",
+          "#9c9fa3",
+          "#c2c4c7",
+          "#edeef0"
+        ]
+      },
+      "pencil-gray": {
+        "role": "neutral",
+        "displayName": "Pencil Gray",
+        "canonical": "#50565c",
+        "oklch": "oklch(45.0% 0.012 248.1)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222427",
+          "#3c4044",
+          "#595e64",
+          "#787e84",
+          "#9a9fa4",
+          "#c1c4c8",
+          "#edeff1"
+        ]
+      },
+      "hairline-rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "#cfd4cd",
+        "oklch": "oklch(86.4% 0.011 136.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#232522",
+          "#3e413d",
+          "#5b5f5a",
+          "#7a7f79",
+          "#9ca09b",
+          "#c2c5c1",
+          "#edefed"
+        ]
+      },
+      "mounting-hole": {
+        "role": "neutral",
+        "displayName": "Mounting Hole",
+        "canonical": "#aab1a9",
+        "oklch": "oklch(75.2% 0.014 141.8)",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#222522",
+          "#3d413c",
+          "#5a5f59",
+          "#797f78",
+          "#9ba09a",
+          "#c2c5c1",
+          "#edefed"
+        ]
+      },
+      "drawing-blue": {
+        "role": "primary",
+        "displayName": "Drawing Blue",
+        "canonical": "#2f5fd0",
+        "oklch": "oklch(52.0% 0.183 263.8)",
+        "tonalRamp": [
+          "#030920",
+          "#0d204d",
+          "#1c3a80",
+          "#2c56b6",
+          "#4777e1",
+          "#739cf1",
+          "#a5c4ff",
+          "#deefff"
+        ]
+      },
+      "drawing-blue-deep": {
+        "role": "primary",
+        "displayName": "Drawing Blue Deep",
+        "canonical": "#2249a8",
+        "oklch": "oklch(43.8% 0.159 264.0)",
+        "tonalRamp": [
+          "#030a1d",
+          "#112248",
+          "#223c78",
+          "#3458ab",
+          "#4f79d4",
+          "#799de7",
+          "#aac4fa",
+          "#e0efff"
+        ]
+      },
+      "text-on-blue": {
+        "role": "primary",
+        "displayName": "Text on Blue (--on-blue, light)",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "photo-ground": {
+        "role": "neutral",
+        "displayName": "Photo Ground",
+        "canonical": "#eceee9",
+        "oklch": "oklch(94.6% 0.007 124.5)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242423",
+          "#3f403d",
+          "#5d5e5a",
+          "#7c7e7a",
+          "#9e9f9c",
+          "#c3c4c2",
+          "#eeefed"
+        ]
+      },
+      "dark-ink-ground": {
+        "role": "neutral",
+        "displayName": "Ink Ground (dark scheme paper)",
+        "canonical": "#121518",
+        "oklch": "oklch(19.4% 0.008 248.2)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232426",
+          "#3e4042",
+          "#5b5e61",
+          "#7a7e81",
+          "#9c9fa2",
+          "#c2c4c6",
+          "#edeef0"
+        ],
+        "scheme": "dark"
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "Light Line (dark scheme ink)",
+        "canonical": "#e4e7e2",
+        "oklch": "oklch(92.4% 0.007 132.4)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#232423",
+          "#3f403e",
+          "#5c5e5b",
+          "#7c7e7a",
+          "#9d9f9c",
+          "#c3c5c2",
+          "#eeefed"
+        ],
+        "scheme": "dark"
+      },
+      "dark-pencil": {
+        "role": "neutral",
+        "displayName": "Dark Pencil",
+        "canonical": "#a3aaa4",
+        "oklch": "oklch(73.1% 0.012 149.8)",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#222523",
+          "#3d413e",
+          "#5a5f5b",
+          "#797f7a",
+          "#9ba09c",
+          "#c1c5c2",
+          "#edefed"
+        ],
+        "scheme": "dark"
+      },
+      "dark-rule": {
+        "role": "neutral",
+        "displayName": "Dark Hairline",
+        "canonical": "#2e3438",
+        "oklch": "oklch(32.1% 0.011 236.9)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#222426",
+          "#3c4043",
+          "#595f62",
+          "#787e83",
+          "#9a9fa3",
+          "#c1c5c7",
+          "#edeff0"
+        ],
+        "scheme": "dark"
+      },
+      "dark-hole": {
+        "role": "neutral",
+        "displayName": "Dark Mounting Hole",
+        "canonical": "#556058",
+        "oklch": "oklch(47.7% 0.019 154.0)",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#212522",
+          "#3b423d",
+          "#576059",
+          "#768079",
+          "#98a19b",
+          "#c0c6c1",
+          "#ecefed"
+        ],
+        "scheme": "dark"
+      },
+      "dark-blue": {
+        "role": "primary",
+        "displayName": "Drawing Blue (dark scheme)",
+        "canonical": "#8aa6f5",
+        "oklch": "oklch(73.6% 0.119 268.5)",
+        "tonalRamp": [
+          "#060a19",
+          "#19223f",
+          "#2e3d6a",
+          "#455a98",
+          "#627abf",
+          "#889dd5",
+          "#b3c3ed",
+          "#e5eeff"
+        ],
+        "scheme": "dark"
+      },
+      "dark-blue-deep": {
+        "role": "primary",
+        "displayName": "Drawing Blue Deep (dark scheme)",
+        "canonical": "#a9bef8",
+        "oklch": "oklch(80.6% 0.086 269.0)",
+        "tonalRamp": [
+          "#070b15",
+          "#1c2338",
+          "#333e5e",
+          "#4c5c88",
+          "#6a7bad",
+          "#8e9dc6",
+          "#b8c4e1",
+          "#e8eeff"
+        ],
+        "scheme": "dark"
+      },
+      "dark-on-blue": {
+        "role": "primary",
+        "displayName": "Text on Blue (--on-blue, dark)",
+        "canonical": "#121518",
+        "oklch": "oklch(19.4% 0.008 248.2)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232426",
+          "#3e4042",
+          "#5b5e61",
+          "#7a7e81",
+          "#9c9fa2",
+          "#c2c4c6",
+          "#edeef0"
+        ],
+        "scheme": "dark"
+      },
+      "dark-photo-ground": {
+        "role": "neutral",
+        "displayName": "Dark Photo Ground",
+        "canonical": "#1c2024",
+        "oklch": "oklch(24.1% 0.010 248.2)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#222426",
+          "#3d4043",
+          "#5a5e62",
+          "#797e82",
+          "#9b9fa3",
+          "#c2c4c7",
+          "#edeff0"
+        ],
+        "scheme": "dark"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name in the top slot only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One-sentence pitch under the name."
+      },
+      "title-lead": {
+        "displayName": "Title Lead",
+        "purpose": "Opening title of a slot's prose."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Job titles, project names (1.25rem), column heads (1.125rem)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text, 60-70ch measures, tabular figures."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Dates, project meta, figure captions, definition terms."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase tracked caps at 87.5% width: slot names, tagline, group heads, Carries over, Copy button, nav links (600)."
+      },
+      "unit-count": {
+        "displayName": "Unit Count",
+        "purpose": "The rack-unit count under each slot name, filled by site.js."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "rack-snap",
+        "value": "none (layout only)",
+        "purpose": "site.js sets each .nav and .unit min-height to whole rack units on load, fonts ready, image load and resize (120ms debounce); no animated transitions exist."
+      },
+      {
+        "name": "copy-feedback",
+        "value": "2000ms",
+        "purpose": "Copy button text reads Copied or Selected for 2s, then reverts."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "900px",
+        "purpose": "max-width: label column 132px, body inset 28px, figures 2x2, skills 2 columns"
+      },
+      {
+        "name": "phone",
+        "value": "640px",
+        "purpose": "max-width: rail 12px, 30px vertical label strip, 84px photo beside name, single-column rows, nav one row without brand"
+      },
+      {
+        "name": "print",
+        "value": "print",
+        "purpose": "rails and rack borders removed, Copy button hidden"
+      }
+    ],
+    "rackGeometry": {
+      "unit": "1.75rem",
+      "holesPerUnit": 3,
+      "holeSize": "5px square",
+      "railTile": "20x28 SVG: 6px ink tick at top, three outlined squares",
+      "maxWidth": "1200px",
+      "stickyPlateTop": "1U"
+    },
+    "selection": {
+      "value": "background: var(--blue); color: var(--on-blue)",
+      "purpose": "Selected text on Drawing Blue; --on-blue flips per scheme."
+    },
+    "focus": {
+      "value": "outline: 2px solid var(--blue); outline-offset: 3px",
+      "purpose": "Global :focus-visible; project rows offset 6px."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one solid action, \"Email me\", in the top slot.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Email me</a>",
+      "css": ".ds-btn-primary { display: inline-block; padding: 12px 22px; background: var(--blue, #2f5fd0); color: var(--on-blue, #ffffff); font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 1.0625rem; font-weight: 700; text-decoration: none; border: 1px solid var(--blue, #2f5fd0); border-radius: 0; } .ds-btn-primary:hover { background: var(--blue-deep, #2249a8); border-color: var(--blue-deep, #2249a8); color: var(--on-blue, #ffffff); } .ds-btn-primary:focus-visible { outline: 2px solid var(--blue, #2f5fd0); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Small ink-outlined utility action (Copy email); inverts on hover.",
+      "html": "<button class=\"ds-btn-outline\" type=\"button\">Copy</button>",
+      "css": ".ds-btn-outline { font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 0.8125rem; font-weight: 700; font-stretch: 87.5%; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink, #16191d); background: transparent; border: 1px solid var(--ink, #16191d); border-radius: 0; padding: 8px 14px; cursor: pointer; } .ds-btn-outline:hover { background: var(--ink, #16191d); color: var(--paper, #f6f7f5); } .ds-btn-outline:focus-visible { outline: 2px solid var(--blue, #2f5fd0); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Inline link: inherits color, 1px blue underline, turns blue on hover.",
+      "html": "<p class=\"ds-p\">Find me on <a class=\"ds-link\" href=\"#\">LinkedIn</a>.</p>",
+      "css": ".ds-p { font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 1.0625rem; color: var(--ink, #16191d); } .ds-link { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--blue, #2f5fd0); } .ds-link:hover { color: var(--blue, #2f5fd0); } .ds-link:focus-visible { outline: 2px solid var(--blue, #2f5fd0); outline-offset: 3px; }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Single line inside the rack: name left, tracked-caps section links right.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\">Chris Zarges</a><ul><li><a href=\"#\">Story</a></li><li><a href=\"#\">Experience</a></li><li><a href=\"#\">Projects</a></li><li><a href=\"#\">Contact</a></li></ul></nav>",
+      "css": ".ds-nav { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; padding: 12px 24px; border-bottom: 1px solid var(--ink, #16191d); font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; background: var(--paper, #f6f7f5); color: var(--ink, #16191d); } .ds-brand { font-weight: 800; font-size: 1.125rem; letter-spacing: -0.01em; text-decoration: none; color: inherit; } .ds-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px 22px; flex-wrap: wrap; } .ds-nav ul a { text-decoration: none; font-size: 0.8125rem; font-weight: 600; font-stretch: 87.5%; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted, #50565c); } .ds-nav ul a:hover { color: var(--blue, #2f5fd0); } .ds-nav a:focus-visible { outline: 2px solid var(--blue, #2f5fd0); outline-offset: 3px; }"
+    },
+    {
+      "name": "Rack Slot",
+      "kind": "custom",
+      "refersTo": "unit-label",
+      "description": "Signature section: sticky label plate (name + unit count) in the left column, content right, ink rule below, between two holed rails.",
+      "html": "<div class=\"ds-rack\"><section class=\"ds-unit\"><div class=\"ds-label\"><div class=\"ds-plate\"><h2>Story</h2><span>24U</span></div></div><div class=\"ds-body\"><h3>From the field and the ward to the server room</h3><p>I grew up in a small farming community where you fix what breaks yourself.</p></div></section></div>",
+      "css": ".ds-rack { --u: 1.75rem; padding-inline: 20px; border-inline: 1px solid var(--ink, #16191d); background: var(--paper, #f6f7f5) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='28'%3E%3Cpath d='M0 .5h6' stroke='%2316191d' stroke-width='1'/%3E%3Cg fill='none' stroke='%23aab1a9'%3E%3Crect x='7.5' y='3.5' width='5' height='5'/%3E%3Crect x='7.5' y='11.5' width='5' height='5'/%3E%3Crect x='7.5' y='19.5' width='5' height='5'/%3E%3C/g%3E%3C/svg%3E\") left top / 20px 1.75rem repeat-y; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; color: var(--ink, #16191d); } .ds-unit { display: grid; grid-template-columns: 176px minmax(0, 1fr); border-inline: 1px solid var(--ink, #16191d); border-bottom: 1px solid var(--ink, #16191d); min-height: calc(var(--u) * 8); } .ds-label { border-right: 1px solid var(--rule, #cfd4cd); padding: var(--u) 20px; } .ds-plate { position: sticky; top: var(--u); display: flex; flex-direction: column; gap: 4px; } .ds-plate h2 { margin: 0; font-size: 0.8125rem; font-weight: 700; font-stretch: 87.5%; text-transform: uppercase; letter-spacing: 0.1em; } .ds-plate span { font-size: 0.75rem; font-weight: 600; color: var(--muted, #50565c); letter-spacing: 0.06em; } .ds-body { padding: var(--u) 40px calc(var(--u) * 2.5); } .ds-body h3 { margin: 0; font-size: clamp(1.625rem, 3vw, 2.25rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; max-width: 22ch; } .ds-body p { margin: var(--u) 0 0; font-size: 1.0625rem; line-height: 1.6; max-width: 64ch; }"
+    },
+    {
+      "name": "Figures Row",
+      "kind": "custom",
+      "refersTo": "figure-cell",
+      "description": "Legend row of four confirmed figures under the hero: value and caption inline, hairline dividers.",
+      "html": "<div class=\"ds-figs\"><div class=\"ds-fig\"><b>4.0</b><span>GPA in IT coursework</span></div><div class=\"ds-fig\"><b>0</b><span>privacy violations across 4 audits</span></div><div class=\"ds-fig\"><b>22</b><span>patients' records safeguarded daily</span></div><div class=\"ds-fig\"><b>3</b><span>truck fleet kept running</span></div></div>",
+      "css": ".ds-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink, #16191d); font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-variant-numeric: tabular-nums; color: var(--ink, #16191d); } .ds-fig { display: flex; align-items: baseline; gap: 12px; padding: 14px 20px; border-left: 1px solid var(--rule, #cfd4cd); } .ds-fig:first-child { border-left: 0; } .ds-fig b { flex: none; font-size: 1.375rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; } .ds-fig span { font-size: 0.875rem; line-height: 1.4; color: var(--muted, #50565c); }"
+    },
+    {
+      "name": "Job Row",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Dates and the blue Now square on the left; title, org, square bullets and a Carries over line on the right.",
+      "html": "<div class=\"ds-job\"><p class=\"ds-when\">01/2025 - Present<span class=\"ds-now\">Now</span></p><div><h3>Psychiatric Technician</h3><p class=\"ds-org\">Utah State Hospital, Forensic Unit</p><ul><li>Defuse 4+ behavioral incidents per shift.</li></ul><p class=\"ds-carries\"><b>Carries over</b> Incident response, Security policy compliance</p></div></div>",
+      "css": ".ds-job { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding-block: 1.75rem; border-top: 1px solid var(--rule, #cfd4cd); font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; color: var(--ink, #16191d); font-size: 1.0625rem; line-height: 1.6; } .ds-job p, .ds-job h3, .ds-job ul { margin: 0; } .ds-when { font-size: 0.875rem; color: var(--muted, #50565c); padding-top: 4px; } .ds-now { display: flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--ink, #16191d); font-weight: 700; } .ds-now::before { content: ''; width: 9px; height: 9px; background: var(--blue, #2f5fd0); } .ds-job h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; } .ds-org { color: var(--muted, #50565c); margin-top: 4px; } .ds-job ul { margin-top: 0.875rem; padding-left: 1.1em; list-style: square; } .ds-job li::marker { color: var(--hole, #aab1a9); } .ds-carries { margin-top: 0.875rem; font-size: 0.9375rem; color: var(--muted, #50565c); } .ds-carries b { margin-right: 8px; color: var(--ink, #16191d); font-size: 0.75rem; font-weight: 700; font-stretch: 87.5%; text-transform: uppercase; letter-spacing: 0.1em; }"
+    },
+    {
+      "name": "Project Row",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Whole row links; meta column left, name, description and middot-separated tags right; name underlines blue on hover.",
+      "html": "<a class=\"ds-repo\" href=\"#\"><div class=\"ds-top\"><span>Personal project</span><span>Web app</span></div><h3>Every Cent</h3><p>A shared household budgeting app.</p><div class=\"ds-tags\"><span>CSV import</span><span>Personal finance</span></div></a>",
+      "css": ".ds-repo { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 24px; row-gap: 6px; padding-block: 1.75rem; border-top: 1px solid var(--rule, #cfd4cd); text-decoration: none; color: var(--ink, #16191d); font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; } .ds-repo h3, .ds-repo p { margin: 0; } .ds-top { grid-column: 1; grid-row: 1 / span 3; display: grid; align-content: start; gap: 2px; font-size: 0.875rem; color: var(--muted, #50565c); } .ds-repo > h3, .ds-repo > p, .ds-tags { grid-column: 2; } .ds-repo > h3 { font-size: 1.25rem; font-weight: 700; } .ds-repo > p { color: var(--muted, #50565c); } .ds-tags { display: flex; flex-wrap: wrap; font-size: 0.875rem; } .ds-tags span + span::before { content: '\\00B7'; margin-inline: 8px; color: var(--hole, #aab1a9); } .ds-repo:hover > h3 { color: var(--blue, #2f5fd0); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-repo:focus-visible { outline: 2px solid var(--blue, #2f5fd0); outline-offset: 6px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Rack Elevation",
+    "overview": "The page is a technical drawing of an equipment rack. Two rails with square mounting holes run the full height at both edges, and every section is a device mounted between them in its own labelled slot. Each slot carries its plain name in tracked caps in a left label column, with its real height in rack units beneath it (\"STORY 24U\"). Ink rules separate devices, and hairline gray rules divide things inside a device. Nothing floats, nothing is boxed as a card, and nothing casts a shadow.\n\nThe material is drafting-white paper, black line ink and one drawing blue. Blue marks only what a draftsman would mark: links, the primary action, the current job, focus, and one stressed word in the headline. Everything is one family, Archivo, used across its width axis: wide and heavy for the name, condensed and tracked for labels, normal width for reading. Density is calm and organized: generous unit-based vertical rhythm, long readable measures, numbers set tabular.\n\nDark scheme is the same drawing on an ink ground, with the same lines, holes and rules inverted in value. It is not a different mood. The world refuses the dark dev-portfolio hero with a card grid, and the cream editorial blog.",
+    "keyCharacteristics": [
+      "Two full-height rack rails with three square mounting holes per unit and a tick line at each unit.",
+      "Sections are slots: label column left, content right, ink rule between slots.",
+      "Every vertical gap is a multiple or half of one rack unit (1U = 1.75rem), and each slot is snapped to whole units.",
+      "One family (Archivo, self-hosted variable, roman and italic), width axis does the role work.",
+      "One accent (drawing blue). Square corners everywhere. No cards, no shadows, no icons."
+    ],
+    "rules": [
+      {
+        "name": "The One Drawing Blue Rule",
+        "body": "Blue is the only hue on the page. It marks links, the primary action, the current job, focus and at most one stressed word. It never fills a panel or tints a background.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Weights of Line Rule",
+        "body": "Line Ink draws the structure (rack edges, slot boundaries, frames, the figures row top). Hairline Rule divides content inside a slot. Never swap them.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Archivo only. Roles come from width, weight and case, never from a second typeface or a monospace.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Numbers are set with tabular figures site-wide so dates, figures and unit counts align.",
+        "section": "typography"
+      },
+      {
+        "name": "The Whole Units Rule",
+        "body": "Every slot (and the nav) is stretched to a whole number of rack units by site.js, so each bottom rule lands on a rail tick and the label shows the true count. New sections must be `.unit` slots so they snap.",
+        "section": "layout"
+      },
+      {
+        "name": "The Drawn, Not Stacked Rule",
+        "body": "If something needs separating, draw a line. No shadows, no tinted panels, no layering.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** mount every new section as a slot with a plain name in the label column; let site.js snap it to whole units.",
+      "**Do** space vertically in rack units (1.75rem) or half units.",
+      "**Do** separate slots with Line Ink and divide inside a slot with Hairline Rule.",
+      "**Do** set any text on a blue ground in `--on-blue` (text-on-blue / dark-on-blue), never a literal color.",
+      "**Do** keep blue for links, the primary action, the current job, focus and one stressed word.",
+      "**Do** use Archivo's width axis for roles: 112% for the name, 87.5% tracked caps for labels.",
+      "**Do** keep the headshot near the top, framed square in 1px ink.",
+      "**Do** keep the dark scheme as the same drawing on an ink ground, swapping only the custom properties."
+    ],
+    "donts": [
+      "**Don't** use cards, panels, tinted boxes or rounded corners.",
+      "**Don't** add shadows or hover lifts.",
+      "**Don't** add decorative icons or icon fonts; the only marks are drawn squares (rail holes, the Now marker, list markers).",
+      "**Don't** introduce a second font family or a monospace.",
+      "**Don't** add a second accent hue or use blue as a background fill beyond the one primary button.",
+      "**Don't** set figures as oversized stat tiles; they stay a value-plus-caption legend row.",
+      "**Don't** put tracked-caps eyebrows above headings inside slots; the slot name lives in the label column only."
+    ]
+  }
+}
