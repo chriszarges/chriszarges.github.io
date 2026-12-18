@@ -257,6 +257,12 @@ a.repo:focus-visible { outline-offset: 6px; }
 .repo .tags { display: flex; flex-wrap: wrap; font-size: 0.875rem; color: var(--ink); }
 .repo .tags .chip + .chip::before { content: "·"; margin-inline: 8px; color: var(--hole); }
 .repo.next > h3 { color: var(--muted); }
+.repo > .shots { grid-column: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.shots figure { margin: 0; display: grid; gap: 6px; align-content: start; }
+.shots a { display: block; }
+.shots img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; border: 1px solid var(--hole); border-radius: 4px; background: #11151b; }
+.shots a:hover img { border-color: var(--blue); }
+.shots figcaption { font-size: 0.875rem; color: var(--muted); }
 
 /* Contact: the email address is the biggest thing in the slot. */
 .email-row { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
@@ -313,7 +319,8 @@ a.repo:focus-visible { outline-offset: 6px; }
   .fig { border-left: 0; padding: 8px 16px; }
   .fig:nth-child(n+2) { border-top: 1px solid var(--rule); }
   .job, .repo { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .repo > .top, .repo > h3, .repo > p, .repo > .tags { grid-column: 1; grid-row: auto; }
+  .repo > .top, .repo > h3, .repo > p, .repo > .tags, .repo > .shots { grid-column: 1; grid-row: auto; }
+  .repo > .shots { grid-template-columns: minmax(0, 1fr); }
   .repo > .top { display: flex; gap: 12px; }
   .cols, .cols.three { grid-template-columns: minmax(0, 1fr); }
 }
@@ -336,21 +343,22 @@ a.repo:focus-visible { outline-offset: 6px; }
   <div class="intro">
     <h1>Christopher Zarges</h1>
     <p class="tagline">IT student · Ensign College · Utah</p>
-    <p class="headline">I troubleshoot systems under pressure. Now the systems are <em>computers</em>.</p>
-    <p class="lede">I&#x27;m Christopher Zarges, an IT student with a 4.0 GPA heading into IT support and cybersecurity. I bring years of root-cause troubleshooting, calm crisis handling, and strict confidentiality work from a secure psychiatric hospital.</p>
+    <p class="headline">I stay calm and fix what's broken. Now I do it with <em>computers</em>.</p>
+    <p class="lede">I&#x27;m an IT student at Ensign College with a 4.0 GPA. I&#x27;ve worked in a secure psychiatric hospital, kept construction trucks running, and sold solar door to door. Each job taught me to find the cause of a problem and explain it plainly. I&#x27;m looking for a full-time IT support role.</p>
     <p class="cta">
       <a class="btn" href="mailto:chris_zarges@icloud.com">Email me</a>
       <a href="https://www.linkedin.com/in/christopherzarges" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/chriszarges" target="_blank" rel="noopener">GitHub</a>
+      
     </p>
   </div>
   <div class="figures" role="group" aria-label="At a glance"><div class="fig"><b>4.0</b><span>GPA in IT coursework at Ensign College</span></div><div class="fig"><b>0</b><span>privacy violations across 4 biannual security audits</span></div><div class="fig"><b>22</b><span>patients&#x27; confidential records safeguarded daily</span></div><div class="fig"><b>3</b><span>truck fleet kept running with root-cause repairs</span></div></div>
 </header>
 <section class="unit " id="story" aria-labelledby="story-label">
   <div class="label"><div class="plate"><h2 id="story-label">Story</h2><span class="u" aria-hidden="true"></span></div></div>
-  <div class="body"><h3 class="lead-title">From the field and the ward to the server room</h3>
-    <div class="prose"><p>I grew up in a small farming community in Northern California, where you fix what breaks yourself. That habit followed me into construction, where I kept a fleet of sewer and vacuum trucks running without on-site support, and into door-to-door solar sales, where I learned to explain technical products in plain language to anyone who opened the door.</p><p>Today I work as a psychiatric technician on a secure forensic unit at Utah State Hospital. The job runs on de-escalation, precise reporting, and strict security and privacy protocols. Those are the same skills a good help desk runs on.</p><p>I&#x27;m studying IT full time at Ensign College while working full time, building toward a career in cybersecurity. I&#x27;m looking for a full-time IT role where I can start solving problems on day one.</p></div>
-    <blockquote class="quote"><p>Calm under pressure, careful with sensitive information, and clear with people who aren&#x27;t technical. That&#x27;s the job I&#x27;ve been doing all along.</p></blockquote></div>
+  <div class="body"><h3 class="lead-title">How I got into IT</h3>
+    <div class="prose"><p>I grew up in a small farming community in Northern California, where you fix what breaks yourself. That habit followed me into construction, where I kept a fleet of sewer and vacuum trucks running without on-site support, and into door-to-door solar sales, where I learned to explain technical products in plain language to anyone who opened the door.</p><p>Today I work as a psychiatric technician on a secure forensic unit at Utah State Hospital. Every shift I calm people down, find out what happened, write it up clearly, and follow strict security and privacy rules. That&#x27;s a lot of what a help desk does.</p><p>I&#x27;m studying IT full time at Ensign College while working full time, building toward a career in cybersecurity. On the side I build home labs and small apps to practice, and I&#x27;m studying for CompTIA A+.</p></div>
+    <blockquote class="quote"><p>I&#x27;m calm under pressure, careful with private information, and good at explaining things to people who aren&#x27;t technical.</p></blockquote></div>
 </section>
 <section class="unit " id="experience" aria-labelledby="experience-label">
   <div class="label"><div class="plate"><h2 id="experience-label">Experience</h2><span class="u" aria-hidden="true"></span></div></div>
@@ -397,7 +405,7 @@ a.repo:focus-visible { outline-offset: 6px; }
   <div class="label"><div class="plate"><h2 id="education-label">Education</h2><span class="u" aria-hidden="true"></span></div></div>
   <div class="body"><div class="cols">
       <div><h3>Ensign College</h3><dl class="kv"><dt>Degree</dt><dd>Associate of Science, Applied Learning &amp; General Education</dd><dt>Certificate</dt><dd>Technical Support Engineering</dd><dt>GPA</dt><dd>4.0</dd><dt>Expected</dt><dd>2028 · Salt Lake City, UT</dd></dl></div>
-      <div><h3>Certifications &amp; training</h3><ul class="certs"><li><span>Technical Support Engineering Certificate</span><small>In progress</small></li><li><span>SIT/CPI crisis prevention</span><small>Training</small></li><li><span>Commercial Driver&#x27;s License, Class A</span><small>CDL-A</small></li><li><span>OSHA 10-Hour Safety</span><small>OSHA 10</small></li><li><span>BLS (Basic Life Support)</span><small>Certified</small></li></ul></div>
+      <div><h3>Certifications &amp; training</h3><ul class="certs"><li><span>Technical Support Engineering Certificate</span><small>In progress</small></li><li><span>CompTIA A+ (Core 1 and Core 2)</span><small>Studying</small></li><li><span>SIT/CPI crisis prevention</span><small>Training</small></li><li><span>Commercial Driver&#x27;s License, Class A</span><small>CDL-A</small></li><li><span>OSHA 10-Hour Safety</span><small>OSHA 10</small></li><li><span>BLS (Basic Life Support)</span><small>Certified</small></li></ul></div>
     </div></div>
 </section>
 <section class="unit " id="projects" aria-labelledby="projects-label">
@@ -407,7 +415,7 @@ a.repo:focus-visible { outline-offset: 6px; }
 </section>
 <section class="unit " id="skills" aria-labelledby="skills-label">
   <div class="label"><div class="plate"><h2 id="skills-label">Skills</h2><span class="u" aria-hidden="true"></span></div></div>
-  <div class="body"><div class="cols three"><div><h3>Technical</h3><ul><li>PC hardware &amp; peripherals</li><li>Troubleshooting</li><li>Root-cause analysis</li><li>Microsoft 365</li><li>Word · Outlook · Excel</li><li>Python (learning)</li><li>Git &amp; GitHub</li></ul></div><div><h3>Security</h3><ul><li>Confidentiality protocols</li><li>Security policy compliance</li><li>Audit readiness</li><li>Incident documentation</li></ul></div><div><h3>People</h3><ul><li>De-escalation</li><li>Plain-language explanations</li><li>Team leadership</li><li>Clear status reporting</li></ul></div></div></div>
+  <div class="body"><div class="cols three"><div><h3>Technical</h3><ul><li>Windows Server &amp; Active Directory</li><li>Group Policy</li><li>DNS</li><li>AWS EC2</li><li>PC hardware &amp; troubleshooting</li><li>Microsoft 365</li><li>Python</li><li>Raspberry Pi</li><li>Git &amp; GitHub</li></ul></div><div><h3>Security</h3><ul><li>NTFS &amp; share permissions</li><li>Confidentiality protocols</li><li>Security policy compliance</li><li>Audit readiness</li><li>Incident documentation</li></ul></div><div><h3>People</h3><ul><li>De-escalation</li><li>Plain-language explanations</li><li>Team leadership</li><li>Clear status reporting</li></ul></div></div></div>
 </section>
 <section class="unit last" id="contact" aria-labelledby="contact-label">
   <div class="label"><div class="plate"><h2 id="contact-label">Contact</h2><span class="u" aria-hidden="true"></span></div></div>
@@ -417,7 +425,7 @@ a.repo:focus-visible { outline-offset: 6px; }
 </section>
 <footer class="foot"><span>© <span id="year">2026</span> Christopher Zarges</span><span>Built with Python</span></footer>
 </div>
-<script type="application/json" id="site-data">{"github": "chriszarges", "featured": [{"name": "Every Cent", "url": "https://claude.ai/artifact/QfMipznWRUDb5oXWZomEFz", "language": "Web app", "kind": "Personal project", "description": "A shared household budgeting app. It imports bank transactions from CSV files and sorts them into categories automatically, tracks account balances and net worth, shows recurring bills on a calendar, and follows debt payoff on its own tab. I built it through AI-assisted development, directing the design and testing each feature against real-world use.", "tags": ["AI-assisted development", "CSV import", "Personal finance"]}, {"name": "Joining a Client to an AD Domain on AWS", "url": "ad-domain-join/", "language": "Home lab", "kind": "IT 125 · Case study", "description": "Built a Windows Server 2022 domain controller on AWS EC2, joined a Windows client, and pushed a domain wallpaper through Group Policy. Includes a troubleshooting log covering DNS, Group Policy, share and NTFS permissions, and instance sizing.", "tags": ["Active Directory", "DNS", "Group Policy", "AWS EC2"]}, {"name": "CS104-VitalLink", "url": "https://github.com/chriszarges/CS104-VitalLink", "language": "Python", "kind": "Coursework", "description": "CS 104 project: Python basics and a structured patient record in JSON with vitals, medications, assessment, and plan, using a fictional patient."}, {"name": "chriszarges.github.io", "url": "https://github.com/chriszarges/chriszarges.github.io", "language": "Python", "kind": "This site", "description": "A small static-site generator in plain Python. Content lives in a Python file and one script builds the HTML for GitHub Pages."}], "hidden": ["Hello-world"]}</script>
+<script type="application/json" id="site-data">{"github": "chriszarges", "featured": [{"name": "Joining a Client to an AD Domain on AWS", "url": "ad-domain-join/", "language": "Home lab", "kind": "IT 125 · Case study", "description": "Built a Windows Server 2022 domain controller on AWS EC2, joined a Windows client, and pushed a domain wallpaper through Group Policy. Includes a troubleshooting log covering DNS, Group Policy, share and NTFS permissions, and instance sizing.", "tags": ["Active Directory", "DNS", "Group Policy", "AWS EC2"]}, {"name": "TechForge", "language": "Python · Flask", "kind": "Personal project · In progress", "description": "A practice app for IT help desk and security work. It has 65 help desk tickets where you investigate, pick the root cause and fix, and write ticket notes, plus 35 security scenarios that start from an alert, like a phishing email or a suspicious sign-in. I built it with AI assistance, and the code is private while I get it ready to launch.", "tags": ["Help desk", "Incident response", "AI-assisted development"], "shots": [{"src": "techforge/dashboard.webp", "alt": "TechForge dashboard showing level, XP, tickets resolved and progress by skill track.", "caption": "Dashboard: level, XP and progress by skill track."}, {"src": "techforge/ticket-queue.webp", "alt": "TechForge ticket screen: the user's description, a timed work log, troubleshooting steps to choose from, and the tutor panel.", "caption": "Working a ticket: user details, a timed work log and investigation steps."}, {"src": "techforge/ticket-result.webp", "alt": "TechForge result for a slow-computer ticket: 100 out of 100, root cause and fix marked correct, with my ticket notes and the tutor's debrief.", "caption": "A ticket I solved: full drive found, fixed, and written up. Scored 100/100."}]}, {"name": "VitalLink Alert Button", "url": "https://github.com/chriszarges/CS104-VitalLink-AlertButton", "language": "Python · Raspberry Pi", "kind": "CS 104 · Hardware", "description": "A physical alert button wired to a Raspberry Pi. Pressing it sends a message to a phone through the Telegram API. The bot's key is kept in a separate file that never goes to GitHub.", "tags": ["Raspberry Pi", "GPIO", "Telegram API"]}, {"name": "Finance Dashboard", "url": "https://github.com/chriszarges/finance-dashboard-", "language": "TypeScript", "kind": "Personal project", "description": "Imports CSV files from any bank, sorts each transaction into a category, skips duplicates, and shows monthly spending, budgets and recurring bills. Uses PostgreSQL, has automated tests, and ships with made-up sample data only. Built with AI assistance.", "tags": ["Next.js", "PostgreSQL", "AI-assisted development"]}, {"name": "Habit Garden", "url": "https://github.com/chriszarges/habit-garden", "language": "TypeScript", "kind": "Personal project", "description": "A habit tracker where each habit is a plant that grows with your streak. Passwords are hashed, an account locks after 5 wrong passwords, and you can download or delete all your data. Built with AI assistance.", "tags": ["Next.js", "Account security", "AI-assisted development"]}, {"name": "CS104-VitalLink", "url": "https://github.com/chriszarges/CS104-VitalLink", "language": "Python", "kind": "Coursework", "description": "CS 104 project: Python basics and a structured patient record in JSON with vitals, medications, assessment, and plan, using a fictional patient."}, {"name": "chriszarges.github.io", "url": "https://github.com/chriszarges/chriszarges.github.io", "language": "Python", "kind": "This site", "description": "A small static-site generator in plain Python. Content lives in a Python file and one script builds the HTML for GitHub Pages."}], "hidden": ["Hello-world", "movie-night-matcher", "CS104-VitalLink-AlertButton", "finance-dashboard-", "habit-garden"]}</script>
 <script>
 // Projects list, rack-unit snapping, and the copy-email button.
 // The featured repos and hidden list come from content.py, written into the page by build.py.
@@ -432,13 +440,23 @@ a.repo:focus-visible { outline-offset: 6px; }
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  // Screenshots under a card. Each opens full size, unless the whole card is already a link.
+  function shots(r) {
+    if (!r.shots || !r.shots.length) return "";
+    return '<div class="shots">' + r.shots.map(function (s) {
+      var img = '<img src="' + esc(s.src) + '" alt="' + esc(s.alt) + '" loading="lazy" decoding="async">';
+      if (!r.url) img = '<a href="' + esc(s.src) + '" target="_blank" rel="noopener">' + img + '</a>';
+      return '<figure>' + img + '<figcaption>' + esc(s.caption) + '</figcaption></figure>';
+    }).join("") + '</div>';
+  }
   function card(r) {
     var tags = (r.tags || []).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("");
     var inner = '<div class="top"><span>' + esc(r.kind || "Repository") + '</span>' +
       (r.language ? '<span class="lang">' + esc(r.language) + '</span>' : '') + '</div>' +
       '<h3>' + esc(r.name) + '</h3>' +
       '<p>' + esc(r.description || "No description yet.") + '</p>' +
-      (tags ? '<div class="tags">' + tags + '</div>' : '');
+      (tags ? '<div class="tags">' + tags + '</div>' : '') +
+      shots(r);
     // Projects without a link (like ones not public yet) render as plain cards.
     // Pages on this site (relative links) open in the same tab; external links open a new one.
     var newTab = /^https?:/.test(r.url || "") ? ' target="_blank" rel="noopener"' : '';

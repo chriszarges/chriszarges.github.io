@@ -11,13 +11,23 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  // Screenshots under a card. Each opens full size, unless the whole card is already a link.
+  function shots(r) {
+    if (!r.shots || !r.shots.length) return "";
+    return '<div class="shots">' + r.shots.map(function (s) {
+      var img = '<img src="' + esc(s.src) + '" alt="' + esc(s.alt) + '" loading="lazy" decoding="async">';
+      if (!r.url) img = '<a href="' + esc(s.src) + '" target="_blank" rel="noopener">' + img + '</a>';
+      return '<figure>' + img + '<figcaption>' + esc(s.caption) + '</figcaption></figure>';
+    }).join("") + '</div>';
+  }
   function card(r) {
     var tags = (r.tags || []).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("");
     var inner = '<div class="top"><span>' + esc(r.kind || "Repository") + '</span>' +
       (r.language ? '<span class="lang">' + esc(r.language) + '</span>' : '') + '</div>' +
       '<h3>' + esc(r.name) + '</h3>' +
       '<p>' + esc(r.description || "No description yet.") + '</p>' +
-      (tags ? '<div class="tags">' + tags + '</div>' : '');
+      (tags ? '<div class="tags">' + tags + '</div>' : '') +
+      shots(r);
     // Projects without a link (like ones not public yet) render as plain cards.
     // Pages on this site (relative links) open in the same tab; external links open a new one.
     var newTab = /^https?:/.test(r.url || "") ? ' target="_blank" rel="noopener"' : '';

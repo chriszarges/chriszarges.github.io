@@ -14,16 +14,15 @@ LINKEDIN = "https://www.linkedin.com/in/christopherzarges"
 PHOTO = "photo.jpg"
 PHOTO_ALT = "Chris Zarges"
 
-# Lines marked "REWRITE?" read like marketing copy. Put them in your own words.
+# Dec 17: the lines that read like marketing copy were rewritten in plain words.
+# Change anything that doesn't sound like you.
 
 TAGLINE = "IT student · Ensign College · Utah"
-# REWRITE? Sounds like a slogan.
-HEADLINE = "I troubleshoot systems under pressure. Now the systems are <em>computers</em>."
-# REWRITE? "I bring years of..." is resume-speak.
+HEADLINE = "I stay calm and fix what's broken. Now I do it with <em>computers</em>."
 LEDE = (
-    "I'm Christopher Zarges, an IT student with a 4.0 GPA heading into IT support and "
-    "cybersecurity. I bring years of root-cause troubleshooting, calm crisis handling, and "
-    "strict confidentiality work from a secure psychiatric hospital."
+    "I'm an IT student at Ensign College with a 4.0 GPA. I've worked in a secure psychiatric "
+    "hospital, kept construction trucks running, and sold solar door to door. Each job taught me "
+    "to find the cause of a problem and explain it plainly. I'm looking for a full-time IT support role."
 )
 
 # The four numbers under the headline: (number, what it means)
@@ -34,27 +33,28 @@ FIGURES = [
     ("3", "truck fleet kept running with root-cause repairs"),
 ]
 
-# REWRITE? Reads like a tagline.
-STORY_TITLE = "From the field and the ward to the server room"
-# REWRITE? in the 2nd paragraph: "Those are the same skills a good help desk runs on."
-# REWRITE? in the 3rd paragraph: "start solving problems on day one" is a job-ad cliché.
+STORY_TITLE = "How I got into IT"
 STORY = [
     "I grew up in a small farming community in Northern California, where you fix what breaks "
     "yourself. That habit followed me into construction, where I kept a fleet of sewer and vacuum "
     "trucks running without on-site support, and into door-to-door solar sales, where I learned "
     "to explain technical products in plain language to anyone who opened the door.",
     "Today I work as a psychiatric technician on a secure forensic unit at Utah State Hospital. "
-    "The job runs on de-escalation, precise reporting, and strict security and privacy protocols. "
-    "Those are the same skills a good help desk runs on.",
+    "Every shift I calm people down, find out what happened, write it up clearly, and follow "
+    "strict security and privacy rules. That's a lot of what a help desk does.",
     "I'm studying IT full time at Ensign College while working full time, building toward a career "
-    "in cybersecurity. I'm looking for a full-time IT role where I can start solving problems on "
-    "day one.",
+    "in cybersecurity. On the side I build home labs and small apps to practice, and I'm studying "
+    "for CompTIA A+.",
 ]
-# REWRITE? A pull-quote slogan; consider cutting it or saying it plainly.
+# Leave this as "" to hide the quote.
 STORY_QUOTE = (
-    "Calm under pressure, careful with sensitive information, and clear with people who aren't "
-    "technical. That's the job I've been doing all along."
+    "I'm calm under pressure, careful with private information, and good at explaining things to "
+    "people who aren't technical."
 )
+
+# Your résumé as a PDF. Save it in docs/ under this name and a "Résumé" button appears
+# at the top and in Contact. Leave off your phone number and street address.
+RESUME = "resume.pdf"
 
 # Newest first. "current": True adds the "Now" marker.
 # "it_terms" shows as a plain "Carries over" line under each job; delete a list to hide it.
@@ -126,6 +126,7 @@ EDUCATION = [
 # (name, short note on the right)
 CERTIFICATIONS = [
     ("Technical Support Engineering Certificate", "In progress"),
+    ("CompTIA A+ (Core 1 and Core 2)", "Studying"),
     ("SIT/CPI crisis prevention", "Training"),
     ("Commercial Driver's License, Class A", "CDL-A"),
     ("OSHA 10-Hour Safety", "OSHA 10"),
@@ -133,10 +134,11 @@ CERTIFICATIONS = [
 ]
 
 SKILLS = {
-    "Technical": ["PC hardware & peripherals", "Troubleshooting", "Root-cause analysis",
-                  "Microsoft 365", "Word · Outlook · Excel", "Python (learning)", "Git & GitHub"],
-    "Security": ["Confidentiality protocols", "Security policy compliance", "Audit readiness",
-                 "Incident documentation"],
+    "Technical": ["Windows Server & Active Directory", "Group Policy", "DNS",
+                  "AWS EC2", "PC hardware & troubleshooting", "Microsoft 365",
+                  "Python", "Raspberry Pi", "Git & GitHub"],
+    "Security": ["NTFS & share permissions", "Confidentiality protocols",
+                 "Security policy compliance", "Audit readiness", "Incident documentation"],
     "People": ["De-escalation", "Plain-language explanations", "Team leadership",
                "Clear status reporting"],
 }
@@ -144,22 +146,6 @@ SKILLS = {
 # Repos always shown, with your own wording. On the live site, any other public
 # repo appears automatically underneath these.
 FEATURED_REPOS = [
-    {
-        # Links to the demo copy, which has only made-up data. It is shared with
-        # anyone who has the link, so recruiters can open it.
-        # REWRITE? Last sentence of the description ("directing the design and testing each
-        # feature against real-world use") sounds like a pitch.
-        "name": "Every Cent",
-        "url": "https://claude.ai/artifact/QfMipznWRUDb5oXWZomEFz",
-        "language": "Web app",
-        "kind": "Personal project",
-        "description": "A shared household budgeting app. It imports bank transactions from CSV "
-                       "files and sorts them into categories automatically, tracks account balances "
-                       "and net worth, shows recurring bills on a calendar, and follows debt payoff "
-                       "on its own tab. I built it through AI-assisted development, directing the "
-                       "design and testing each feature against real-world use.",
-        "tags": ["AI-assisted development", "CSV import", "Personal finance"],
-    },
     {
         # Hand-written page in docs/ad-domain-join/ (build.py leaves it alone).
         "name": "Joining a Client to an AD Domain on AWS",
@@ -171,6 +157,66 @@ FEATURED_REPOS = [
                        "troubleshooting log covering DNS, Group Policy, share and NTFS permissions, "
                        "and instance sizing.",
         "tags": ["Active Directory", "DNS", "Group Policy", "AWS EC2"],
+    },
+    {
+        # The code stays private. Screenshots live in docs/techforge/; add more there
+        # (Cyber Lab, subnetting drill, tutor) with a line each under "shots".
+        "name": "TechForge",
+        "language": "Python · Flask",
+        "kind": "Personal project · In progress",
+        "description": "A practice app for IT help desk and security work. It has 65 help desk "
+                       "tickets where you investigate, pick the root cause and fix, and write "
+                       "ticket notes, plus 35 security scenarios that start from an alert, like a "
+                       "phishing email or a suspicious sign-in. I built it with AI assistance, and "
+                       "the code is private while I get it ready to launch.",
+        "tags": ["Help desk", "Incident response", "AI-assisted development"],
+        "shots": [
+            {"src": "techforge/dashboard.webp",
+             "alt": "TechForge dashboard showing level, XP, tickets resolved and progress by "
+                    "skill track.",
+             "caption": "Dashboard: level, XP and progress by skill track."},
+            {"src": "techforge/ticket-queue.webp",
+             "alt": "TechForge ticket screen: the user's description, a timed work log, "
+                    "troubleshooting steps to choose from, and the tutor panel.",
+             "caption": "Working a ticket: user details, a timed work log and investigation steps."},
+            {"src": "techforge/ticket-result.webp",
+             "alt": "TechForge result for a slow-computer ticket: 100 out of 100, root cause and "
+                    "fix marked correct, with my ticket notes and the tutor's debrief.",
+             "caption": "A ticket I solved: full drive found, fixed, and written up. Scored 100/100."},
+        ],
+    },
+    {
+        "name": "VitalLink Alert Button",
+        "url": "https://github.com/chriszarges/CS104-VitalLink-AlertButton",
+        "language": "Python · Raspberry Pi",
+        "kind": "CS 104 · Hardware",
+        "description": "A physical alert button wired to a Raspberry Pi. Pressing it sends a "
+                       "message to a phone through the Telegram API. The bot's key is kept in a "
+                       "separate file that never goes to GitHub.",
+        "tags": ["Raspberry Pi", "GPIO", "Telegram API"],
+    },
+    {
+        # Make the repo public on GitHub before you publish this, or the link won't open.
+        "name": "Finance Dashboard",
+        "url": "https://github.com/chriszarges/finance-dashboard-",
+        "language": "TypeScript",
+        "kind": "Personal project",
+        "description": "Imports CSV files from any bank, sorts each transaction into a category, "
+                       "skips duplicates, and shows monthly spending, budgets and recurring bills. "
+                       "Uses PostgreSQL, has automated tests, and ships with made-up sample data "
+                       "only. Built with AI assistance.",
+        "tags": ["Next.js", "PostgreSQL", "AI-assisted development"],
+    },
+    {
+        # Make the repo public on GitHub before you publish this, or the link won't open.
+        "name": "Habit Garden",
+        "url": "https://github.com/chriszarges/habit-garden",
+        "language": "TypeScript",
+        "kind": "Personal project",
+        "description": "A habit tracker where each habit is a plant that grows with your streak. "
+                       "Passwords are hashed, an account locks after 5 wrong passwords, and you "
+                       "can download or delete all your data. Built with AI assistance.",
+        "tags": ["Next.js", "Account security", "AI-assisted development"],
     },
     {
         "name": "CS104-VitalLink",
@@ -190,8 +236,10 @@ FEATURED_REPOS = [
     },
 ]
 
-# Repos to keep off the site (case doesn't matter).
-HIDDEN_REPOS = ["Hello-world"]
+# Repos to keep off the automatic list (case doesn't matter). Featured repos whose
+# card name differs from the repo name are listed here so they don't show twice.
+HIDDEN_REPOS = ["Hello-world", "movie-night-matcher", "CS104-VitalLink-AlertButton",
+                "finance-dashboard-", "habit-garden"]
 
 CONTACT_BLURB = (
     "I'm looking for a full-time, entry-level IT support or security role. "

@@ -245,6 +245,12 @@ a.repo:focus-visible { outline-offset: 6px; }
 .repo .tags { display: flex; flex-wrap: wrap; font-size: 0.875rem; color: var(--ink); }
 .repo .tags .chip + .chip::before { content: "·"; margin-inline: 8px; color: var(--hole); }
 .repo.next > h3 { color: var(--muted); }
+.repo > .shots { grid-column: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.shots figure { margin: 0; display: grid; gap: 6px; align-content: start; }
+.shots a { display: block; }
+.shots img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; border: 1px solid var(--hole); border-radius: 4px; background: #11151b; }
+.shots a:hover img { border-color: var(--blue); }
+.shots figcaption { font-size: 0.875rem; color: var(--muted); }
 
 /* Contact: the email address is the biggest thing in the slot. */
 .email-row { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
@@ -301,7 +307,8 @@ a.repo:focus-visible { outline-offset: 6px; }
   .fig { border-left: 0; padding: 8px 16px; }
   .fig:nth-child(n+2) { border-top: 1px solid var(--rule); }
   .job, .repo { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .repo > .top, .repo > h3, .repo > p, .repo > .tags { grid-column: 1; grid-row: auto; }
+  .repo > .top, .repo > h3, .repo > p, .repo > .tags, .repo > .shots { grid-column: 1; grid-row: auto; }
+  .repo > .shots { grid-template-columns: minmax(0, 1fr); }
   .repo > .top { display: flex; gap: 12px; }
   .cols, .cols.three { grid-template-columns: minmax(0, 1fr); }
 }

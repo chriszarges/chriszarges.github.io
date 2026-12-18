@@ -59,6 +59,15 @@ def photo():
     return '<span class="photo-empty" aria-hidden="true"></span>'
 
 
+def resume_link(cls=""):
+    """A "Résumé" link, shown only once docs/resume.pdf (RESUME in content.py) exists."""
+    name = getattr(c, "RESUME", "")
+    if not name or not (OUT_DIR / name).exists():
+        return ""
+    cls_attr = f' class="{cls}"' if cls else ""
+    return f'<a{cls_attr} href="{e(name)}" target="_blank" rel="noopener">Résumé (PDF)</a>'
+
+
 def hero():
     figures = "".join(
         f'<div class="fig"><b>{e(n)}</b><span>{e(t)}</span></div>' for n, t in c.FIGURES
@@ -75,6 +84,7 @@ def hero():
       <a class="btn" href="mailto:{e(c.EMAIL)}">Email me</a>
       {external(c.LINKEDIN, "LinkedIn")}
       {external(GITHUB_URL, "GitHub")}
+      {resume_link()}
     </p>
   </div>
   <div class="figures" role="group" aria-label="At a glance">{figures}</div>
@@ -85,7 +95,7 @@ def story():
     paragraphs = "".join(f"<p>{e(p)}</p>" for p in c.STORY)
     body = f"""<h3 class="lead-title">{e(c.STORY_TITLE)}</h3>
     <div class="prose">{paragraphs}</div>
-    <blockquote class="quote"><p>{e(c.STORY_QUOTE)}</p></blockquote>"""
+    {f'<blockquote class="quote"><p>{e(c.STORY_QUOTE)}</p></blockquote>' if c.STORY_QUOTE else ""}"""
     return unit("story", "Story", body)
 
 
@@ -138,7 +148,7 @@ def skills():
 def contact():
     body = f"""<p class="intro-line">{e(c.CONTACT_BLURB)}</p>
     <p class="email-row"><a class="email" id="email" href="mailto:{e(c.EMAIL)}">{e(c.EMAIL)}</a><button class="copy" id="copy-email" type="button">Copy</button></p>
-    <p class="other-links">{external(c.LINKEDIN, "LinkedIn")}{external(GITHUB_URL, f"github.com/{c.GITHUB}")}</p>"""
+    <p class="other-links">{external(c.LINKEDIN, "LinkedIn")}{external(GITHUB_URL, f"github.com/{c.GITHUB}")}{resume_link()}</p>"""
     return unit("contact", "Contact", body, "last") + f"""
 <footer class="foot"><span>© <span id="year">2026</span> {e(c.NAME)}</span><span>Built with Python</span></footer>"""
 
